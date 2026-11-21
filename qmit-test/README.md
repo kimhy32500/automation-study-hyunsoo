@@ -31,11 +31,12 @@ python -m pip freeze > requirements.txt
 ---
 
 ## 5. 크로스 브라우저 테스트 결과
-- Chromium 및 Firefox 환경에서 5개 테스트 항목 모두 통과 (PASS).
-- WebKit은 Windows 보안으로 실행 불가.
+- Chromium 및 Firefox 환경에서 5개 테스트 항목 모두 통과 (PASS).(webkit 추가 확인 완료)
+- ~~WebKit은 Windows 보안으로 실행 불가.~~ > npx playwright install webkit 설치 후 Pass 확인.
 - 실행 명령어:
   python -m pytest -v
   python -m pytest -v --browser firefox
+  python -m pytest -v --browser webkit
 
 ---
 
@@ -51,18 +52,3 @@ python -m pip freeze > requirements.txt
 ## 7. URL 하드코딩 현황
 - 하드코딩 개수: 1군데 (`URL = "https://v369.dev.l-walk.com"` 상단 변수 선언)
 - 각 테스트 함수에서 해당 변수를 참조하여 사용 중
-
-## 8. 문의사항
-pytest 실행 시
-
-======================================================================================================== warnings summary =========================================================================================================
-qmit-test/test_main.py::test_메인_페이지_타이틀[chromium]
-  C:\Users\kimhy\Documents\automation-study-hyunsoo\.venv\Lib\site-packages\_pytest\fixtures.py:1392: PytestRemovedIn10Warning: Session-scoped fixtures defined as instance methods are deprecated.
-  Instance attributes set in the 'base_url' fixture will NOT be visible to test methods,
-  as each test gets a new instance while the fixture runs only once per class.
-  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
-  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
-    fixturefunc = resolve_fixture_function(fixturedef, request)
-
-1. 위 내용의 warnings summary가 출력되는데 신경쓰지 않아도 되는건가요?
-2. WebKit는 window 환경에서 실행이 안되는데 따로 실행 방법이 있는지건가요?
